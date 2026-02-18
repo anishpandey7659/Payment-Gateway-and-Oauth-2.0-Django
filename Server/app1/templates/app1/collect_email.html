@@ -1,0 +1,28 @@
+{% extends "app1/base.html" %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-50">
+    <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">We need your email</h2>
+        <p class="text-gray-600 text-center mb-6">Please enter your email to continue with Facebook login.</p>
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="email" class="block text-gray-700 font-medium mb-1">Email Address</label>
+                <input type="email" name="email" id="email" placeholder="you@example.com" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
+            </div>
+
+            <button type="submit"
+                class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold py-3 rounded-lg transition duration-300">
+                Continue
+            </button>
+        </form>
+
+        <p class="text-sm text-gray-500 mt-4 text-center">
+            By continuing, you agree to our <a href="#" class="text-sky-500 hover:underline">Terms of Service</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}

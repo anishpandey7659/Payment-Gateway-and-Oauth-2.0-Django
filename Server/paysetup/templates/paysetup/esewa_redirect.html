@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Redirecting to eSewa...</title></head>
+<body>
+  <p>Please wait, redirecting to eSewa...</p>
+
+  <form id="esewaForm" action="{{ esewa_url }}" method="POST">
+    <input type="hidden" name="amount"                  value="{{ amount }}">
+    <input type="hidden" name="tax_amount"              value="{{ tax_amount }}">
+    <input type="hidden" name="total_amount"            value="{{ total_amount }}">
+    <input type="hidden" name="transaction_uuid"        value="{{ transaction_uuid }}">
+    <input type="hidden" name="product_code"            value="{{ product_code }}">
+    <input type="hidden" name="product_service_charge"  value="{{ product_service_charge }}">
+    <input type="hidden" name="product_delivery_charge" value="{{ product_delivery_charge }}">
+    <input type="hidden" name="success_url"             value="{{ success_url }}">
+    <input type="hidden" name="failure_url"             value="{{ failure_url }}">
+    <input type="hidden" name="signed_field_names"      value="{{ signed_field_names }}">
+    <input type="hidden" name="signature"               value="{{ signature }}">
+  </form>
+
+<script>
+  // Debug - print all form values before submitting
+  const form = document.getElementById("esewaForm");
+  const inputs = form.querySelectorAll('input');
+  inputs.forEach(i => console.log(i.name, '=', i.value));
+  
+  form.submit();
+</script>
+</body>
+</html>

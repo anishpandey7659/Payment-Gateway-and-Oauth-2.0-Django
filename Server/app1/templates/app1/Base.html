@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <nav>
+        <div class="bg-sky-500 p-4 mb-5 flex justify-between items-center">
+            
+            <h1 class="text-white text-2xl font-bold">My Django App</h1>
+
+            <div class="flex gap-3 items-center">
+                {% if user.is_authenticated %}
+                    {% if avatar %}
+                        <img src="{{ avatar }}" alt="Avatar" class="w-16 h-16 rounded-full">
+                    <span class="text-white font-semibold">{{ user.first_name|default:user.username }} {{ user.last_name|default:"" }}</span>
+                    {% endif %}
+                        <a href="{% url 'account_logout' %}" class="bg-sky-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-sky-800 transition">
+                        Logout
+                        </a>
+                    
+                {% else %}
+                    <a href="/login" class="bg-white text-sky-500 px-4 py-2 rounded-lg font-semibold hover:bg-sky-100 transition">
+                        Login
+                    </a>
+                    <a href="/register" class="bg-sky-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-sky-800 transition">
+                        Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="px-6">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
